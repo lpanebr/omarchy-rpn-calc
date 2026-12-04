@@ -24,7 +24,7 @@ code.
 
 ## Requirements
 
-- Omarchy 4 with shell plugin support
+- Omarchy 4.5 or newer (Qt 6.12) with shell plugin support
 
 ## Installation
 

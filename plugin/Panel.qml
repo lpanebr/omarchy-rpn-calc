@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui as Ui
 import "RpnEngine.js" as Engine
 
@@ -16,9 +17,9 @@ FocusScope {
     readonly property string entry: { revision; return calculatorState.entry }
     readonly property int count: { revision; return calculatorState.stack.length }
     readonly property var error: { revision; return calculatorState.error }
-    readonly property color ink: classic ? "#d9dcdd" : Color.foreground
-    readonly property color accent: classic ? "#70ced8" : Color.accent
-    readonly property color lcdInk: classic ? "#253025" : Color.foreground
+    readonly property color ink: classic ? "#d9dcdd" : Commons.Color.foreground
+    readonly property color accent: classic ? "#70ced8" : Commons.Color.accent
+    readonly property color lcdInk: classic ? "#253025" : Commons.Color.foreground
     readonly property int pad: Style.space(12)
     readonly property real displayFontSize: Style.font.body * 2
     readonly property real displayRowHeight: Math.max(Style.space(40), displayFontSize * 1.4)
@@ -170,7 +171,7 @@ FocusScope {
     TextEdit { id: clipboard; visible: false; textFormat: TextEdit.PlainText }
     Rectangle {
         anchors.fill: parent
-        color: root.classic ? "#30343a" : Color.background
+        color: root.classic ? "#30343a" : Commons.Color.background
         radius: root.classic ? Style.space(5) : Style.cornerRadius
     }
     component KeyButton: Rectangle {
@@ -326,7 +327,7 @@ FocusScope {
                     width: parent.width
                     height: Style.space(36)
                     text: root.error ? (root.error.operation + " Error:\n" + root.error.message) : ""
-                    color: root.classic ? "#573522" : Color.urgent
+                    color: root.classic ? "#573522" : Commons.Color.urgent
                     font.family: Style.fontFamily; font.pixelSize: Style.font.body
                     elide: Text.ElideRight
                 }
@@ -468,7 +469,7 @@ FocusScope {
     Rectangle {
         anchors.fill: parent
         visible: root.helpOpen
-        color: root.classic ? "#30343a" : Color.background
+        color: root.classic ? "#30343a" : Commons.Color.background
         MouseArea { anchors.fill: parent; onClicked: root.helpOpen = false }
         Flickable {
             anchors.fill: parent
