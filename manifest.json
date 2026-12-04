@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "lpanebr.rpn-calc",
   "name": "RPN Calculator",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": "Luciano Panepucci",
   "description": "Keyboard-first RPN calculator with a persistent stack and classic display",
   "kinds": ["bar-widget"],

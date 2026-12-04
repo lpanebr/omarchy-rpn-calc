@@ -20,8 +20,17 @@ Ui.BarWidget {
         || Quickshell.env("HOME") + "/.local/state"
     readonly property string statePath: stateHome + "/omarchy-rpn-calc.json"
 
-    implicitWidth: button.implicitWidth
-    implicitHeight: button.implicitHeight
+    // Cross-axis follows the bar thickness. Along the bar the icon keeps one
+    // WidgetButton slot. fixedEdge stays put when the section grows, so any
+    // extra room does not slide the glyph on a left or right bar.
+    readonly property real alongSlack: root.vertical
+        ? Math.max(0, height - button.implicitHeight)
+        : Math.max(0, width - button.implicitWidth)
+    readonly property real edgeOffset: root.fixedEdge === "end" ? alongSlack
+        : root.fixedEdge === "center" ? alongSlack / 2
+        : 0
+    implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+    implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
     function open() { opened = true }
     function close() { calculator.dismiss() }
@@ -100,6 +109,10 @@ Ui.BarWidget {
         text: "󰃬"
         tooltipText: "RPN Calculator"
         active: root.opened
+        x: root.vertical ? 0 : root.edgeOffset
+        y: root.vertical ? root.edgeOffset : 0
+        width: root.vertical ? parent.width : implicitWidth
+        height: root.vertical ? implicitHeight : parent.height
         onPressed: function(mouseButton) {
             if (mouseButton === Qt.LeftButton) root.toggle()
         }
