@@ -1,8 +1,9 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.Ui as Ui
 import qs.Commons
+import qs.Commons as Commons
+import qs.Ui as Ui
 import "RpnEngine.js" as Engine
 
 Ui.BarWidget {
@@ -20,8 +21,15 @@ Ui.BarWidget {
         || Quickshell.env("HOME") + "/.local/state"
     readonly property string statePath: stateHome + "/omarchy-rpn-calc.json"
 
-    implicitWidth: button.implicitWidth
-    implicitHeight: button.implicitHeight
+    // Vertical bar layout: stack the icon in an icon-slot-height column,
+    // honouring fixedEdge so the dot stays anchored while the bar grows.
+    readonly property real _verticalHeight: root.vertical
+        ? Style.bar.iconSlot : -1
+    readonly property real _horizontalWidth: root.vertical
+        ? Style.bar.iconSlot : -1
+
+    implicitWidth: root.vertical ? _horizontalWidth : button.implicitWidth
+    implicitHeight: root.vertical ? _verticalHeight : button.implicitHeight
 
     function open() { opened = true }
     function close() { calculator.dismiss() }
@@ -94,14 +102,39 @@ Ui.BarWidget {
         onFileChanged: reload()
     }
 
+    // Horizontal bar: single icon button (existing layout).
     Ui.WidgetButton {
         id: button
+        visible: !root.vertical
         bar: root.bar
         text: "󰃬"
         tooltipText: "RPN Calculator"
         active: root.opened
         onPressed: function(mouseButton) {
             if (mouseButton === Qt.LeftButton) root.toggle()
+        }
+    }
+
+    // Vertical bar: icon in an icon-slot-height column, anchored by fixedEdge.
+    Item {
+        visible: root.vertical
+        anchors.fill: parent
+
+        // Honour fixedEdge: when "start" (left/top bar), anchor to start;
+        // when "end" (right/bottom bar), anchor to end; when "center", fill.
+        anchors.left: root.fixedEdge === "start" ? parent.left : undefined
+        anchors.right: root.fixedEdge === "end" ? parent.right : undefined
+        anchors.leftMargin: root.fixedEdge === "start" ? Style.space(4) : 0
+        anchors.rightMargin: root.fixedEdge === "end" ? Style.space(4) : 0
+        Ui.WidgetButton {
+            anchors.fill: parent
+            bar: root.bar
+            text: "󰃬"
+            tooltipText: "RPN Calculator"
+            active: root.opened
+            onPressed: function(mouseButton) {
+                if (mouseButton === Qt.LeftButton) root.toggle()
+            }
         }
     }
 
