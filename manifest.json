@@ -5,14 +5,20 @@
   "version": "0.3.0",
   "author": "Luciano Panepucci",
   "description": "Keyboard-first RPN calculator with a persistent stack and classic display",
-  "kinds": ["bar-widget"],
-  "entryPoints": { "barWidget": "plugin/BarWidget.qml" },
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
   "barWidget": {
     "displayName": "RPN Calculator",
     "description": "Local RPN calculator",
     "category": "Utilities",
     "allowMultiple": false,
     "defaultSection": "right",
-    "defaults": { "appearance": "Classic" }
+    "defaults": {
+      "appearance": "Classic"
+    }
   }
 }
